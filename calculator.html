@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pastry Calculator | Dee Vina Cakes and Pastries</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="style.css">
+<script src="site.js"></script>
+</head>
+<body data-page="calc" class="antialiased overflow-x-hidden">
+
+<main class="py-16 sm:py-20 bg-soft">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-accent block mb-3">Plan Your Event</span>
+      <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">Pastry Calculator</h1>
+      <p class="text-muted text-base sm:text-lg">Enter your guest count for suggested quantities, or type your own. Prices: Puff Puff ₦100, Doughnuts ₦250, Meat Pies ₦700, Cupcakes ₦700.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-7 space-y-6">
+
+        <div class="bg-card border border-line rounded-3xl p-6 card-shadow">
+          <h2 class="font-serif text-xl font-bold mb-4">1. How many guests?</h2>
+          <div class="flex flex-wrap items-end gap-4">
+            <div>
+              <label for="guests" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Number of guests</label>
+              <input id="guests" type="number" min="1" value="20" oninput="calcUpdate()" class="w-32 px-4 py-3 rounded-xl border border-line font-bold tabular-nums">
+            </div>
+            <button type="button" onclick="calcReset()" class="px-4 py-3 rounded-xl text-sm font-semibold text-muted hover:text-accent">Reset quantities</button>
+          </div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-muted mt-5 mb-2">Suggest quantities for:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button type="button" data-plan="light" onclick="calcPlan('light')" class="opt"><span class="block text-sm font-bold">Light Snacks</span><span class="block text-xs text-muted mt-0.5">4 Puff Puff + 1 Doughnut each</span></button>
+            <button type="button" data-plan="party" onclick="calcPlan('party')" class="opt"><span class="block text-sm font-bold">Party</span><span class="block text-xs text-muted mt-0.5">5 Puff Puff, 1 Doughnut, 1 Pie, 1 Cupcake each</span></button>
+            <button type="button" data-plan="full" onclick="calcPlan('full')" class="opt"><span class="block text-sm font-bold">Full Spread</span><span class="block text-xs text-muted mt-0.5">6 Puff Puff, 2 Doughnuts, 2 Pies, 1 Cupcake each</span></button>
+          </div>
+          <p class="text-xs text-muted mt-3">These are rough guides per guest. Adjust any number below to suit your crowd.</p>
+        </div>
+
+        <div>
+          <h2 class="font-serif text-xl font-bold mb-4">2. Fine-tune your quantities</h2>
+          <div id="calc-rows" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 lg:sticky lg:top-28">
+        <div class="bg-[#3D2B24] text-[#F8F3EA] rounded-3xl p-6 sm:p-8 shadow-2xl">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#E0B670] block mb-5">Your Estimate</span>
+          <div class="space-y-3 text-sm border-b border-white/15 pb-5 mb-5">
+            <div class="flex justify-between"><span class="text-[#E2D3B8]">Total pieces</span><span id="c-pcs" class="font-semibold tabular-nums">0</span></div>
+            <div class="flex justify-between"><span class="text-[#E2D3B8]">Subtotal</span><span id="c-sub" class="font-semibold tabular-nums">₦0</span></div>
+            <label class="flex items-center justify-between gap-3 cursor-pointer">
+              <span class="flex items-center gap-2 text-[#E2D3B8]"><input id="c-delivery" type="checkbox" onchange="calcUpdate()" class="w-4 h-4 accent-[#C86D51]"> Add delivery (₦3,500)</span>
+              <span id="c-del" class="font-semibold tabular-nums">Free Pickup</span>
+            </label>
+          </div>
+          <div class="flex items-end justify-between gap-4 mb-6">
+            <div><span class="text-xs uppercase tracking-wider text-[#E2D3B8] block">Estimated total</span><span id="c-pp" class="text-xs text-[#E0B670]"></span></div>
+            <div id="c-total" class="font-serif text-3xl sm:text-4xl font-bold text-white tabular-nums">₦0</div>
+          </div>
+          <div class="space-y-3">
+            <button id="c-add" onclick="calcAdd()" disabled class="w-full py-4 rounded-full bg-accent hover:bg-accentDark text-white font-semibold opacity-50 active:scale-95 transition-all">+ Add to Order Bag</button>
+            <a id="c-wa" href="#" target="_blank" rel="noopener" class="w-full py-3.5 rounded-full bg-wa-500 hover:bg-wa-600 text-white font-bold flex items-center justify-center opacity-50 pointer-events-none">Get a Quote on WhatsApp</a>
+          </div>
+          <p class="text-[11px] text-[#E2D3B8]/70 mt-4 text-center">Estimate only. We confirm availability and final price on WhatsApp. Large orders: please book a few days ahead.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+
+
+</body>
+</html>

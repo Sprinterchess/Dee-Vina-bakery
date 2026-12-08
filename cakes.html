@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cake Builder | Dee Vina Cakes and Pastries</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="style.css">
+<script src="site.js"></script>
+</head>
+<body data-page="cakes" class="antialiased overflow-x-hidden">
+
+<main class="py-16 sm:py-20 bg-soft">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="inline-flex px-3.5 py-1 rounded-full bg-accentSoft text-accent text-xs font-bold uppercase tracking-wider mb-3">✦ No Fondant — Cream &amp; Buttercream Only</span>
+      <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">Build Your Everyday Cake</h1>
+      <p class="text-muted text-base sm:text-lg">Pick a size, a flavor and a basic frosting. Price shows live (₦22,000 – ₦28,000).</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-7 space-y-8 bg-card p-6 sm:p-8 rounded-3xl card-shadow border border-line">
+        <div>
+          <h2 class="font-serif text-xl font-bold mb-4"><span class="inline-flex w-7 h-7 rounded-full bg-ink text-bg text-xs items-center justify-center mr-2 align-middle">1</span>Choose Cake Size</h2>
+          <div id="b-sizes" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        </div>
+        <hr class="border-line">
+        <div>
+          <h2 class="font-serif text-xl font-bold mb-4"><span class="inline-flex w-7 h-7 rounded-full bg-ink text-bg text-xs items-center justify-center mr-2 align-middle">2</span>Select Cake Flavor</h2>
+          <div id="b-sponges" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          <p class="text-xs text-muted mt-3">Chocolate and Red Velvet: ₦24,000 (6"), ₦26,000 (8"), ₦28,000 (10").</p>
+        </div>
+        <hr class="border-line">
+        <div>
+          <h2 class="font-serif text-xl font-bold mb-4"><span class="inline-flex w-7 h-7 rounded-full bg-ink text-bg text-xs items-center justify-center mr-2 align-middle">3</span>Basic Frosting</h2>
+          <div id="b-fillings" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+        <hr class="border-line">
+        <div>
+          <h2 class="font-serif text-xl font-bold mb-4"><span class="inline-flex w-7 h-7 rounded-full bg-ink text-bg text-xs items-center justify-center mr-2 align-middle">4</span>Simple Finish &amp; Toppings</h2>
+          <div id="b-styles" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+        <hr class="border-line">
+        <div>
+          <h2 class="font-serif text-xl font-bold mb-4"><span class="inline-flex w-7 h-7 rounded-full bg-ink text-bg text-xs items-center justify-center mr-2 align-middle">5</span>Message &amp; Cream Color (Optional)</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div><label for="b-msg" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Cake Writing (Free)</label>
+              <input id="b-msg" maxlength="38" oninput="drawBuilder()" placeholder='e.g. "Happy Birthday!"' class="w-full px-4 py-3 rounded-xl border border-line text-sm"></div>
+            <div><label for="b-pal" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Preferred Cream Color</label>
+              <select id="b-pal" onchange="drawBuilder()" class="w-full px-4 py-3 rounded-xl border border-line text-sm">
+                <option>Classic Cream &amp; White</option><option>Soft Pink &amp; White</option><option>Sky Blue &amp; White</option><option>Rich Chocolate Brown</option><option>Red Velvet &amp; Cream</option>
+              </select></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 lg:sticky lg:top-28">
+        <div class="bg-[#3D2B24] text-[#F8F3EA] rounded-3xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex items-center justify-between mb-6"><span class="text-xs font-bold uppercase tracking-[0.2em] text-[#E0B670]">Live Cake Summary</span><span class="text-xs bg-accent text-white font-semibold px-3 py-1 rounded-full">No Fondant</span></div>
+          <div class="bg-black/25 rounded-2xl p-5 mb-6 flex flex-col items-center border border-white/10">
+            <svg class="w-44 h-36" viewBox="0 0 220 170" fill="none">
+              <ellipse cx="110" cy="146" rx="85" ry="10" fill="#E2D3B8"/><path d="M98 146 L92 162 L128 162 L122 146 Z" fill="#C99E52"/><ellipse cx="110" cy="162" rx="34" ry="5" fill="#E2D3B8"/>
+              <rect id="sp1" x="45" y="114" width="130" height="28" rx="6" fill="#F6E7C1"/><rect x="45" y="108" width="130" height="6" rx="3" fill="#C86D51"/>
+              <rect id="sp2" x="45" y="80" width="130" height="28" rx="6" fill="#F6E7C1"/><rect x="45" y="74" width="130" height="6" rx="3" fill="#C86D51"/>
+              <rect id="sp3" x="45" y="46" width="130" height="28" rx="6" fill="#F6E7C1"/>
+              <rect x="42" y="42" width="136" height="102" rx="8" fill="#FDFBF7" fill-opacity="0.9" stroke="#EFE6D5" stroke-width="2"/>
+              <path id="drip" style="display:none" d="M42 46 Q42 40 50 40 L170 40 Q178 40 178 46 L178 65 Q173 72 168 62 Q163 52 158 74 Q153 84 148 64 Q143 50 136 78 Q130 88 124 62 Q118 50 110 70 Q102 82 96 60 Q90 48 82 75 Q76 85 70 62 Q64 50 56 68 Q50 76 42 60 Z" fill="#3D2B24"/>
+              <circle cx="96" cy="36" r="7" fill="#C86D51"/><circle cx="110" cy="33" r="8" fill="#B35A3F"/><circle cx="124" cy="36" r="7" fill="#C86D51"/>
+            </svg>
+            <span id="s-pal" class="text-[11px] text-[#E2D3B8] mt-1"></span>
+          </div>
+          <div class="space-y-3 text-sm border-b border-white/15 pb-5 mb-5">
+            <div class="flex justify-between gap-4"><span class="text-[#E2D3B8] shrink-0">Size:</span><span id="s-size" class="font-semibold text-right"></span></div>
+            <div class="flex justify-between gap-4"><span class="text-[#E2D3B8] shrink-0">Flavor:</span><span id="s-sponge" class="font-semibold text-right"></span></div>
+            <div class="flex justify-between gap-4"><span class="text-[#E2D3B8] shrink-0">Frosting:</span><span id="s-filling" class="font-semibold text-right"></span></div>
+            <div class="flex justify-between gap-4"><span class="text-[#E2D3B8] shrink-0">Finish:</span><span id="s-style" class="font-semibold text-right"></span></div>
+            <div id="s-msg-row" class="hidden justify-between gap-4 text-[#E0B670]"><span class="shrink-0">Message:</span><span id="s-msg" class="font-semibold italic text-right"></span></div>
+          </div>
+          <div class="flex items-center justify-between gap-4 mb-6">
+            <div><span class="text-xs uppercase tracking-wider text-[#E2D3B8] block">Cake Price</span><span class="text-xs text-[#E2D3B8]/80">Basic frosting • No fondant</span></div>
+            <div id="b-price" class="font-serif text-3xl sm:text-4xl font-bold text-white tabular-nums">₦22,000</div>
+          </div>
+          <button onclick="addCake()" class="w-full py-4 rounded-full bg-accent hover:bg-accentDark text-white font-semibold shadow-lg active:scale-95 transition-all">+ Add Cake to Order Bag</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

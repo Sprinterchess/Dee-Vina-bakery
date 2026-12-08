@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dee Vina Cakes and Pastries | Fresh Nigerian Pastries & No-Fondant Cakes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="style.css">
+<script src="site.js"></script>
+</head>
+<body data-page="home" class="antialiased overflow-x-hidden">
+
+<main>
+  <!-- Hero -->
+  <section class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 pattern">
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-accentSoft rounded-full blur-3xl pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-6 text-center lg:text-left">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-soft border border-line text-xs sm:text-sm font-semibold mb-6"><span class="text-accent">✦</span> Baked Fresh Daily</span>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.12] tracking-tight mb-6">Fresh Nigerian Pastries &amp; Everyday Cakes Made With <span class="italic text-accent font-medium">Love</span></h1>
+        <p class="text-base sm:text-lg text-muted leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">Hot golden Puff Puff (₦100), soft Doughnuts (₦250), flaky Meat Pies (₦700) and Cupcakes (₦700), plus moist, fondant-free cakes from ₦22,000 to ₦28,000.</p>
+        <div class="flex flex-col sm:flex-row gap-3.5 justify-center lg:justify-start">
+          <a href="menu.html" class="inline-flex items-center justify-center bg-accent hover:bg-accentDark text-white font-semibold px-7 py-4 rounded-full shadow-md active:scale-95 transition-all">Explore Menu &amp; Prices</a>
+          <a href="calculator.html" class="inline-flex items-center justify-center bg-card hover:bg-soft border border-line font-semibold px-7 py-4 rounded-full active:scale-95 transition-all">Pastry Calculator</a>
+        </div>
+      </div>
+      <div class="lg:col-span-6">
+        <div class="rounded-[2rem] overflow-hidden shadow-2xl border-4 border-card bg-soft aspect-[4/4.2] max-w-lg mx-auto lg:max-w-none">
+          <img src="https://images.unsplash.com/photo-1562440499-64c9a111f713?auto=format&fit=crop&w=1000&q=85" alt="Dee Vina signature layered cake" onerror="this.onerror=null;this.src='https://placehold.co/800x840/F7E7E2/3D2B24?text=Dee+Vina+Cake'" class="w-full h-full object-cover">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick paths -->
+  <section class="py-16 bg-soft border-y border-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <a href="menu.html" class="bg-card border border-line rounded-3xl p-7 card-shadow hover:border-accent transition-colors block">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-accent">Pastries</span>
+        <h3 class="font-serif text-2xl font-bold mt-2 mb-2">Puff Puff, Doughnuts, Pies &amp; Cupcakes</h3>
+        <p class="text-sm text-muted">From ₦100 each. Grab a snack pack or pick the exact number of pieces.</p>
+      </a>
+      <a href="cakes.html" class="bg-card border border-line rounded-3xl p-7 card-shadow hover:border-accent transition-colors block">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-accent">No Fondant</span>
+        <h3 class="font-serif text-2xl font-bold mt-2 mb-2">Build Your Cake</h3>
+        <p class="text-sm text-muted">Choose size, flavor and frosting. Live price from ₦22,000 to ₦28,000.</p>
+      </a>
+      <a href="calculator.html" class="bg-card border border-line rounded-3xl p-7 card-shadow hover:border-accent transition-colors block">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-accent">Plan Your Event</span>
+        <h3 class="font-serif text-2xl font-bold mt-2 mb-2">Pastry Calculator</h3>
+        <p class="text-sm text-muted">Enter your guest count and get suggested quantities and a total price.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- Featured -->
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-accent block mb-3">Customer Favorites</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mb-3">Start With a Favorite</h2>
+        <p class="text-muted">Add straight to your order bag, or see everything on the full menu.</p>
+      </div>
+      <div id="featured" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch"></div>
+      <div class="text-center mt-10"><a href="menu.html" class="inline-flex bg-ink text-bg font-semibold px-7 py-3.5 rounded-full hover:bg-accent hover:text-white transition-colors">See Full Menu →</a></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="pb-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-[#3D2B24] text-[#F8F3EA] rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden">
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mb-3">Ready to order?</h2>
+        <p class="text-[#E2D3B8] mb-7 max-w-xl mx-auto">Send your list on WhatsApp and we'll confirm your pickup or delivery time and payment details.</p>
+        <a href="https://wa.me/2349137049566?text=Hello%20Dee%20Vina%20Cakes%20and%20Pastries!%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener" class="inline-flex bg-wa-500 hover:bg-wa-600 text-white font-bold px-8 py-4 rounded-full">Chat on +234 913 704 9566</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>
